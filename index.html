@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prairie Song Records</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f6efe0; --ink:#2a2118; --muted:#7a6a55; --line:#e0d3b8;
+    --gold:#c8892b; --rust:#9a4a1f; --sage:#6b7a4f; --card:#fffaf0; --dusk:#2a2118;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+  header{position:sticky;top:0;z-index:10;background:rgba(246,239,224,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav{display:flex;justify-content:space-between;align-items:center;height:62px}
+  .logo{font-family:'Playfair Display',serif;font-weight:800;font-size:1.2rem;text-decoration:none;letter-spacing:.01em}
+  .logo span{color:var(--gold)}
+  nav ul{display:flex;gap:22px;list-style:none;font-size:.9rem}
+  nav ul a{text-decoration:none;color:var(--muted);font-weight:500}
+  nav ul a:hover{color:var(--rust)}
+
+  .hero{position:relative;overflow:hidden;color:#fff;
+    background:linear-gradient(180deg,#2f3e5c 0%,#8a5a6b 38%,#e0904a 68%,#f1c27a 100%);padding:120px 0 150px}
+  .sun{position:absolute;left:50%;bottom:60px;width:260px;height:260px;margin-left:-130px;border-radius:50%;
+    background:radial-gradient(circle,#ffe3a3 0%,#f6b45a 60%,rgba(246,180,90,0) 72%);opacity:.9}
+  .field{position:absolute;left:0;right:0;bottom:0;height:90px;background:#3a2f1c;
+    clip-path:polygon(0 55%,10% 40%,22% 55%,35% 35%,50% 55%,63% 38%,78% 55%,90% 40%,100% 52%,100% 100%,0 100%)}
+  .hero .wrap{position:relative;text-align:center}
+  .eyebrow{letter-spacing:.3em;text-transform:uppercase;font-size:.78rem;font-weight:700;opacity:.9}
+  h1{font-family:'Playfair Display',serif;font-weight:800;font-size:clamp(3rem,10vw,6.5rem);line-height:1;margin:16px 0 18px;text-shadow:0 2px 20px rgba(0,0,0,.25)}
+  h1 em{font-style:italic;font-weight:500}
+  .hero p{max-width:520px;margin:0 auto;font-size:1.1rem;opacity:.95}
+  .btns{display:flex;gap:12px;justify-content:center;margin-top:30px;flex-wrap:wrap}
+  .btn{padding:13px 26px;border-radius:999px;text-decoration:none;font-weight:700;font-size:.95rem;border:2px solid #fff;transition:.2s}
+  .btn.primary{background:#fff;color:var(--rust)}
+  .btn:hover{transform:translateY(-2px)}
+
+  section{padding:76px 0}
+  .label{color:var(--rust);font-weight:700;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase}
+  h2{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,5vw,2.5rem);margin:8px 0 34px;line-height:1.15}
+
+  .releases{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:22px}
+  .rel{text-decoration:none}
+  .cover{aspect-ratio:1;border-radius:6px;display:flex;align-items:flex-end;padding:16px;color:#fff;
+    font-family:'Playfair Display',serif;font-weight:800;font-size:1.3rem;line-height:1.1;
+    box-shadow:0 12px 24px -12px rgba(42,33,24,.5);transition:.25s}
+  .rel:hover .cover{transform:translateY(-5px) rotate(-1deg)}
+  .c1{background:linear-gradient(160deg,#e0904a,#9a4a1f)}
+  .c2{background:linear-gradient(160deg,#8aa06a,#44552e)}
+  .c3{background:linear-gradient(160deg,#4a6a96,#222f4a)}
+  .c4{background:linear-gradient(160deg,#e8c26a,#b07a1d)}
+  .rel h3{font-size:1rem;margin-top:12px}
+  .rel p{color:var(--muted);font-size:.88rem}
+
+  .dark{background:var(--dusk);color:#f3e9d2}
+  .dark .label{color:var(--gold)}
+  .artists{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:20px}
+  .artist{border:1px solid #4a3d2b;border-radius:14px;padding:22px;transition:.2s}
+  .artist:hover{border-color:var(--gold);transform:translateY(-3px)}
+  .avatar{width:56px;height:56px;border-radius:50%;margin-bottom:14px}
+  .artist h3{font-family:'Playfair Display',serif;font-size:1.25rem}
+  .artist p{color:#b9a98a;font-size:.9rem;margin-top:4px}
+
+  .about{display:grid;grid-template-columns:1.3fr 1fr;gap:44px;align-items:center}
+  .about p{color:var(--muted);margin-bottom:14px;font-size:1.05rem}
+  .quote{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--gold);padding:26px;border-radius:10px;
+    font-family:'Playfair Display',serif;font-style:italic;font-size:1.25rem}
+
+  .shows{list-style:none}
+  .shows li{display:grid;grid-template-columns:90px 1fr auto;gap:18px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
+  .date{font-family:'Playfair Display',serif;font-weight:800;color:var(--rust)}
+  .shows small{color:var(--muted);display:block}
+  .pill{font-size:.8rem;font-weight:700;border:1.5px solid var(--ink);border-radius:999px;padding:5px 14px;text-decoration:none}
+  .pill:hover{background:var(--ink);color:var(--bg)}
+
+  .contact{background:linear-gradient(135deg,var(--gold),var(--rust));color:#fff;text-align:center;border-radius:22px;padding:56px 24px}
+  .contact h2{margin-bottom:12px}
+  .contact p{max-width:480px;margin:0 auto 18px;opacity:.95}
+  .email{font-family:'Playfair Display',serif;font-size:clamp(1.2rem,4vw,1.8rem);font-weight:800}
+  footer{padding:36px 0;text-align:center;color:var(--muted);font-size:.85rem}
+  @media(max-width:700px){
+    .about{grid-template-columns:1fr}
+    nav ul{gap:12px;font-size:.82rem}
+    .shows li{grid-template-columns:70px 1fr;}
+    .shows .pill{grid-column:2;justify-self:start}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav>
+      <a class="logo" href="#top">Prairie <span>Song</span></a>
+      <ul>
+        <li><a href="#music">Music</a></li>
+        <li><a href="#artists">Artists</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#shows">Shows</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="sun"></div>
+    <div class="field"></div>
+    <div class="wrap">
+      <div class="eyebrow">Independent Record Label</div>
+      <h1>Prairie <em>Song</em></h1>
+      <p>Honest music from wide-open places. Songs with dust on their boots and sky in their lungs.</p>
+      <div class="btns">
+        <a class="btn primary" href="#music">Listen now</a>
+        <a class="btn" href="#contact">Send a demo</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="music">
+    <div class="wrap">
+      <div class="label">Latest releases</div>
+      <h2>Fresh off the porch</h2>
+      <div class="releases">
+        <a class="rel" href="#contact"><div class="cover c1">Golden<br>Hour Road</div><h3>Golden Hour Road</h3><p>June Harlan · Album · 2026</p></a>
+        <a class="rel" href="#contact"><div class="cover c2">Tall<br>Grass</div><h3>Tall Grass</h3><p>The Wheatfield Kin · EP · 2026</p></a>
+        <a class="rel" href="#contact"><div class="cover c3">Midnight<br>Freight</div><h3>Midnight Freight</h3><p>Cole Whitaker · Single · 2025</p></a>
+        <a class="rel" href="#contact"><div class="cover c4">Harvest<br>Moon</div><h3>Harvest Moon Sessions</h3><p>Various Artists · Compilation · 2025</p></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="artists" class="dark">
+    <div class="wrap">
+      <div class="label">The roster</div>
+      <h2>Our artists</h2>
+      <div class="artists">
+        <div class="artist"><div class="avatar" style="background:linear-gradient(135deg,#e0904a,#9a4a1f)"></div><h3>June Harlan</h3><p>Folk &amp; Americana</p></div>
+        <div class="artist"><div class="avatar" style="background:linear-gradient(135deg,#8aa06a,#44552e)"></div><h3>The Wheatfield Kin</h3><p>Country-rock band</p></div>
+        <div class="artist"><div class="avatar" style="background:linear-gradient(135deg,#4a6a96,#222f4a)"></div><h3>Cole Whitaker</h3><p>Singer-songwriter</p></div>
+        <div class="artist"><div class="avatar" style="background:linear-gradient(135deg,#e8c26a,#b07a1d)"></div><h3>Nell &amp; the Sparrows</h3><p>Bluegrass</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap about">
+      <div>
+        <div class="label">Our story</div>
+        <h2>Music with roots</h2>
+        <p>Prairie Song is an independent label dedicated to songwriters and bands who tell the truth about where they come from.</p>
+        <p>We keep things small and personal: fair deals, real relationships, and records made to last longer than a playlist cycle.</p>
+      </div>
+      <div class="quote">“Every good song starts with a little bit of home.”</div>
+    </div>
+  </section>
+
+  <section id="shows" style="padding-top:0">
+    <div class="wrap">
+      <div class="label">On the road</div>
+      <h2>Upcoming shows</h2>
+      <ul class="shows">
+        <li><span class="date">JAN 17</span><div><strong>June Harlan</strong><small>The Grain Elevator · Lincoln, NE</small></div><a class="pill" href="#contact">Tickets</a></li>
+        <li><span class="date">FEB 06</span><div><strong>The Wheatfield Kin</strong><small>Red Barn Hall · Wichita, KS</small></div><a class="pill" href="#contact">Tickets</a></li>
+        <li><span class="date">MAR 14</span><div><strong>Label Showcase</strong><small>Prairie Song Night · Omaha, NE</small></div><a class="pill" href="#contact">Tickets</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="contact" style="padding-top:20px">
+    <div class="wrap">
+      <div class="contact">
+        <h2>Send us your songs</h2>
+        <p>We're always listening for new voices. Share a link to your best work and tell us your story.</p>
+        <div class="email">demos@prairiesong.example</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>© 2026 Prairie Song Records. All rights reserved.</footer>
+</body>
+</html>
